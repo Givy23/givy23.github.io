@@ -119,7 +119,9 @@
   }
   button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2rem}
   img{max-width:100%; display:block}
-  a{color:var(--teal)}
+  a{color:var(--teal); touch-action:manipulation; -webkit-tap-highlight-color:rgba(217,93,57,.25)}
+  a.btn{position:relative; z-index:1; pointer-events:auto; cursor:pointer}
+  a.btn svg{pointer-events:none}
   .wrap{max-width:1060px; margin:0 auto; padding:0 20px}
 
   /* ---------- Hero ---------- */
@@ -163,15 +165,37 @@
   .btn:focus-visible{outline:3px solid var(--aqua); outline-offset:2px}
   @media (prefers-reduced-motion: reduce){ .btn{transition:none} .btn:hover{transform:none} html{scroll-behavior:auto} }
 
-  /* Message button — kept small and understated for now */
+  /* Message button — big, solid, unmistakably tappable */
   .cta-row{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0 0 16px}
   .btn-cta{
-    background:var(--surface); color:var(--coral-dark); font-size:.92rem;
-    min-height:42px; padding:8px 16px; gap:7px;
-    border:1.5px solid var(--coral);
+    background:var(--coral); color:#fff; font-size:1.05rem;
+    min-height:56px; padding:14px 26px; gap:9px;
+    border:2px solid var(--coral-dark);
+    justify-content:center; text-align:center;
   }
-  .btn-cta svg{width:17px; height:17px}
-  .btn-cta:hover{background:var(--coral); color:#fff}
+  .btn-cta svg{width:21px; height:21px}
+  .btn-cta:hover{background:var(--coral-dark); color:#fff}
+  .btn-cta:active{background:var(--coral-dark); color:#fff}
+  /* Message / info block at the bottom of each tips section */
+  .tip-cta{
+    margin-top:20px; background:var(--surface); border:1px solid var(--line);
+    border-radius:18px; padding:22px 22px 18px;
+  }
+  .tip-cta h3{font-family:"Bitter", Georgia, serif; font-size:1.25rem; margin:0 0 6px; color:var(--teal-deep)}
+  @media (prefers-color-scheme: dark){ .tip-cta h3{color:var(--ink)} }
+  .tip-cta p{margin:0 0 16px; color:var(--ink-soft)}
+  .tip-cta .btn-cta{width:100%}
+  @media (min-width:680px){ .tip-cta .btn-cta{width:auto; min-width:320px} }
+  .alt-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+  .alt-links a{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:52px; padding:12px 20px; border-radius:999px;
+    border:1.5px solid var(--teal); color:var(--teal);
+    font-weight:700; font-size:.98rem; text-decoration:none; flex:1 1 160px;
+  }
+  @media (min-width:680px){ .alt-links a{flex:0 1 auto} }
+  .alt-links a:active{background:var(--surface-2)}
+  figcaption a{display:inline-block; padding:4px 2px}
   .cta-note{color:var(--ink-soft); font-size:.92rem; max-width:34ch}
   .cta-block{margin-top:18px}
   .cta-block p{color:var(--ink-soft); margin:10px 0 0; max-width:58ch}
@@ -201,8 +225,9 @@
   .repair-anything .ra-note strong{color:#fff}
   .repair-anything .cta-block{margin-top:18px}
   .repair-anything .cta-block p{color:#c4dcd6}
-  .repair-anything .btn-cta{background:transparent; color:#fff; border-color:#f2b880}
-  .repair-anything .btn-cta:hover{background:var(--coral); border-color:var(--coral)}
+  .repair-anything .btn-cta{background:var(--coral); color:#fff; border-color:#f2b880; width:100%}
+  @media (min-width:680px){ .repair-anything .btn-cta{width:auto; min-width:320px} }
+  .repair-anything .btn-cta:hover{background:var(--coral-dark); border-color:var(--coral)}
 
   /* Guides & suppliers panel */
   .guides-panel{
@@ -478,6 +503,17 @@
     </div>
   </section>
 
+    <div class="tip-cta">
+      <h3>Questions about your trip? Ask a local.</h3>
+      <p>Beach conditions, where to fish, who to call for a guide, or something broke while you're in town — tap below and message me. If Messenger doesn't open for you, use the Facebook or Instagram links underneath.</p>
+      <a class="btn btn-cta" href="https://m.me/61579778875051" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg> Message Uncle Gary on Messenger</a>
+      <div class="alt-links">
+        <a href="https://www.facebook.com/profile.php?id=61579778875051" target="_blank" rel="noopener">Uncle Gary on Facebook</a>
+        <a href="https://www.instagram.com/givy.123" target="_blank" rel="noopener">@givy.123 on Instagram</a>
+        <a href="https://www.threads.com/@givy.123" target="_blank" rel="noopener">@givy.123 on Threads</a>
+      </div>
+    </div>
+
   <section aria-labelledby="guides-h" id="fishing-hunting-guides">
     <h2 id="guides-h">Fishing &amp; Hunting Guides and Suppliers — Ask Uncle Gary</h2>
     <p class="section-intro">I know the best local fishing and hunting guides and suppliers around here — and just as important, I know which one fits <em>you</em>. A first-timer with kids, a serious angler after a specific fish, and a hunter gearing up for the season all need different people and different gear.</p>
@@ -570,6 +606,17 @@
     </div>
   </section>
 
+    <div class="tip-cta">
+      <h3>Car acting up? Message Uncle Gary.</h3>
+      <p>Tell me the year, make, and what it's doing — a photo or short video of the noise or leak helps a lot. Tap below to message me on Messenger, or reach me on Facebook or Instagram underneath.</p>
+      <a class="btn btn-cta" href="https://m.me/61579778875051" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg> Message Uncle Gary on Messenger</a>
+      <div class="alt-links">
+        <a href="https://www.facebook.com/profile.php?id=61579778875051" target="_blank" rel="noopener">Uncle Gary on Facebook</a>
+        <a href="https://www.instagram.com/givy.123" target="_blank" rel="noopener">@givy.123 on Instagram</a>
+        <a href="https://www.threads.com/@givy.123" target="_blank" rel="noopener">@givy.123 on Threads</a>
+      </div>
+    </div>
+
   <section aria-labelledby="home-h" id="home-repair">
     <h2 id="home-h">Home Repair &amp; Handyman Help in Fort Walton Beach</h2>
     <p class="section-intro">Same deal as the cars: a lifetime of fixing things, done honestly. I'm not a licensed contractor and won't pretend to be — I'm experienced local help for the repairs and upkeep that keep a Florida house standing up to the heat, the salt, and the storms. If a job needs a licensed trade, I'll tell you that straight too.</p>
@@ -625,6 +672,17 @@
       </article>
     </div>
 
+    <div class="tip-cta">
+      <h3>Something at home need fixing?</h3>
+      <p>Dryer, washer, sheetrock, paint, roof upkeep, or the punch list that never gets done — send a photo and I'll tell you what it takes. Tap below to message me on Messenger, or use Facebook or Instagram underneath.</p>
+      <a class="btn btn-cta" href="https://m.me/61579778875051" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg> Message Uncle Gary on Messenger</a>
+      <div class="alt-links">
+        <a href="https://www.facebook.com/profile.php?id=61579778875051" target="_blank" rel="noopener">Uncle Gary on Facebook</a>
+        <a href="https://www.instagram.com/givy.123" target="_blank" rel="noopener">@givy.123 on Instagram</a>
+        <a href="https://www.threads.com/@givy.123" target="_blank" rel="noopener">@givy.123 on Threads</a>
+      </div>
+    </div>
+
     <h2 style="margin-top:44px">Living in Florida, the Local Way</h2>
     <p class="section-intro">New to the Emerald Coast, or thinking about it? Here's what a lifetime here teaches you — the stuff nobody puts in the brochure.</p>
     <div class="guide">
@@ -654,6 +712,9 @@
   <div class="follow">
     <h2>Follow along</h2>
     <p>Coast days, fishing runs, shop work, house fixes, and whatever I'm getting into around Fort Walton Beach — I post it here. Say hello, ask a local question, or ask about a repair.</p>
+    <div class="cta-row">
+      <a class="btn btn-cta" href="https://m.me/61579778875051" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg> Message Uncle Gary on Messenger</a>
+    </div>
     <nav class="follow-row" aria-label="Follow Uncle Gary">
       <a class="btn btn-ig" href="https://www.instagram.com/givy.123" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>
